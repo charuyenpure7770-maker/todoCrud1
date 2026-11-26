@@ -1,0 +1,47 @@
+
+      <div class="card shadow mt-5">
+        <div class="card-header shadow bg-warning">
+           <p>manage your student details...!!!</p>
+        </div>
+        <div class="card-body">
+              <div class="table-responsive">
+           <table class="table table-bordered table-hover">
+                <thead class="alert alert-warning">
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Ia Active</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody >
+                    <tr *ngFor="let student of studentData; let i= index">
+                        <td>{{i+1}}</td>
+                        <td>{{student.fname}} {{student.lname}}</td>
+                        <td>{{student.contact}}</td>
+                        <td>{{student.email}}</td>
+                        <td class="text-center"><input (click)="onUpdateChekbox(student)" type="checkbox" [checked]="student.isActive"><span  class="badge p-1" [ngClass]="{
+                            'badge-success':student.isActive ,
+                            'badge-danger':!student.isActive 
+                        }">{{student.isActive ? 'Active':'InActive'}}</span></td>
+                        <td>
+                            <button
+                            (click)="onEdit(student)"
+                             mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+                        </td>
+                        
+                        <td>
+                            <button
+                            [disabled]="editId === student.id"
+                            (click)="onRemove(student.id)"
+                             mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+                        </td>
+                    </tr>
+                </tbody>
+           </table>
+        </div>
+        </div>
+      </div>

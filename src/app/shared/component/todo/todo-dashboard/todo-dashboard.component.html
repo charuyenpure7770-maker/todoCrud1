@@ -1,0 +1,25 @@
+<div class="container">
+    <h3 class="bg-primary p-2 text-center">TODO CRUD (I/O)</h3>
+    <div class="row">
+        <div class="col-md-6">
+      <app-todo-form
+      [onEditTodo]="editTodo"
+       (emitNewTodo)="getNewTodo($event)"
+      
+       (emitEmitupdatedObj)="updateObj($event)"
+       ></app-todo-form>
+        </div>
+        <div class="col-md-6">
+<app-todo-list 
+*ngIf="todoArr.length > 0;else noList"
+ (emitremoveTodo)="removeTodo($event)"
+  [updateCompleted]="updateCompleted"
+(emitNewTodo)="onEdit($event)"
+[todoData]="todoArr"></app-todo-list>
+
+<ng-template #noList>
+<p class="alert alert-primary mt-5">List is Not Added Yet!!</p>
+</ng-template>
+        </div>
+    </div>
+</div>

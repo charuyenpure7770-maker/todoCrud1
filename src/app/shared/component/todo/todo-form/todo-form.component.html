@@ -1,0 +1,26 @@
+<div class="card mt-5 shadow">
+    <div class="card-header">
+        <h3 class="m-0  text-center"><b>{{isInEditMode? "Update Todo" :"Add Todo"}}</b></h3>
+    </div>
+    <div class="card-body">
+        <form #todoForm="ngForm" (ngSubmit)="ontodoAdd()">
+    <div class="form-group">
+        <label for="todoitem">Todo Item</label>
+        <input type="text" name="todoitem" class="form-control" ngModel required>
+    </div>
+    <div class="form-group">
+        <label for="isCompleted">Is Completed</label>
+        <select name="isCompleted" class="form-control" ngModel required>
+            <option value="" selected disabled>select</option>
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+        </select>
+    </div>
+    <button 
+    *ngIf="!isInEditMode"  mat-raised-button color="primary" class="w-100" type="submit">Add Todo</button>
+    <button 
+    (click)="onUpdateTodo()"
+    *ngIf="isInEditMode" mat-raised-button color="primary" class="w-100" type="button">Update Todo</button>
+</form>
+    </div>
+</div>

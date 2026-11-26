@@ -1,0 +1,23 @@
+<div class="card mt-5 shadow">
+    <div class="card-body">
+        <ul class="list-group ">
+    <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of todoData">
+        <strong><input 
+        (click)="onUpdateCheckbox(todo)"
+         type="checkbox" [checked]="todo.isCompleted">{{todo.todoitem}} <span class="badge" [ngClass]="{
+            'badge-success':todo.isCompleted,
+            'badge-danger':!todo.isCompleted
+        }">{{todo.isCompleted ? "completed": "Incomplete"}}</span></strong>
+        <div class="">
+           <button
+        (click)="onEditTodo(todo)"
+            mat-mini-fab color="primary" class="mr-2"><mat-icon>edit</mat-icon></button>
+           <button
+            [disabled]="editId === todo.id"
+           (click)="onRemove(todo.id)"
+            mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+        </div>
+    </li>
+</ul>
+    </div>
+</div>
